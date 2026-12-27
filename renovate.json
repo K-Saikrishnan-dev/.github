@@ -1,0 +1,55 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+
+  "extends": [
+    "config:best-practices",
+
+    ":automergeDigest",
+    ":automergeLinters",
+    ":automergeMinor",
+    ":automergePatch",
+    ":automergeTesters",
+    ":automergeTypes",
+    ":enableVulnerabilityAlerts",
+    ":label(deps)",
+    ":maintainLockFilesWeekly",
+    ":pinVersions",
+    ":semanticCommits",
+    ":semanticCommitScope(deps)",
+    ":semanticCommitTypeAll(build)",
+    "schedule:weekends",
+
+    "security:openssf-scorecard",
+    "mergeConfidence:all-badges",
+
+    "group:allDigest",
+    "group:allNonMajor"
+  ],
+  "ignorePresets": ["security:minimumReleaseAgeNpm"],
+
+  "dependencyDashboard": {
+    "labels": ["deps"],
+    "osvVulnerabilitySummary": "all"
+  },
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "postUpdateOptions": ["npmDedupe", "pnpmDedupe"],
+  "prTitleStrict": true,
+  "prConcurrentLimit": 2,
+  "prHourlyLimit": 2,
+
+  "packageRules": [
+    {
+      "groupName": "major",
+      "matchUpdateTypes": ["major"]
+    }
+    // {
+    //   "groupName": "mise",
+    //   "matchPackageNames": ["mise"]
+    // },
+    // {
+    //   "groupName": "gh-actions-all",
+    //   "matchManagers": ["github-actions"]
+    // }
+  ]
+}
