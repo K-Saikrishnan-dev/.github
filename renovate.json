@@ -14,6 +14,7 @@
     ":label(deps)",
     ":maintainLockFilesWeekly",
     ":pinVersions",
+    ":rebaseStalePrs",
     ":semanticCommits",
     ":semanticCommitScope(deps)",
     ":semanticCommitTypeAll(build)",
