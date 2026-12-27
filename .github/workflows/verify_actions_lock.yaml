@@ -1,0 +1,25 @@
+name: verify_actions_lock
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+  push:
+    tags: ["*"]
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify_actions_lock:
+    name: "verify:actions.lock"
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: github/gh-actions-lock@verify/v0.5.1
