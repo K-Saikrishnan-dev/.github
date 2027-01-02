@@ -50,7 +50,7 @@ jobs:
           key: prek-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('prek.toml') }}
 
       - &setup_mise
-        uses: jdx/mise-action@v5.7.0
+        uses: jdx/mise-action@v5.7.1
         with:
           auto_update: true
           cache: false
